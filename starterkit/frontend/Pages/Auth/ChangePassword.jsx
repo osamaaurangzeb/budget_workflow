@@ -1,0 +1,6 @@
+import React from "react"
+import { Head, useForm } from "@inertiajs/react"
+import { Button } from "@/Components/ui/button"
+import { Input } from "@/Components/ui/input"
+import { useRoute } from "@/composables/useRoute"
+export default function ChangePassword({errors={}}){const route=useRoute();const form=useForm({old_password:"",new_password1:"",new_password2:""});const submit=e=>{e.preventDefault();form.post(route("manager_password_change"))};return <form onSubmit={submit} className="mx-auto flex max-w-md flex-col gap-4"><Head title="Change password"/><h1 className="text-xl font-semibold">Change your temporary password</h1><p className="text-sm text-muted-foreground">For security, change the password issued by your administrator before continuing.</p>{Object.entries(errors).flatMap(([key,items])=>items.map((item,i)=><p key={`${key}-${i}`} className="text-sm text-destructive">{item.message??item}</p>))}{[["old_password","Temporary password"],["new_password1","New password"],["new_password2","Confirm new password"]].map(([n,l])=><label key={n} className="grid gap-2">{l}<Input type="password" autoComplete="new-password" value={form.data[n]} onChange={e=>form.setData(n,e.target.value)}/></label>)}<Button disabled={form.processing}>Change password</Button></form>}
