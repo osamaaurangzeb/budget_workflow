@@ -167,7 +167,7 @@ business logic, data queries and permission rules.
 Clone the repository:
 
 ```bash
-git clone git@github.com:crenspire/django-react-boilerplate.git
+git clone https://github.com/osamaaurangzeb/budget_workflow.git
 cd django-react-boilerplate
 ```
 
